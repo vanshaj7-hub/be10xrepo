@@ -1,23 +1,21 @@
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
-import Hero from "@/components/sections/Hero";
-import About from "@/components/sections/About";
-import Skills from "@/components/sections/Skills";
-import Projects from "@/components/sections/Projects";
-import Experience from "@/components/sections/Experience";
-import Contact from "@/components/sections/Contact";
+import { Navbar } from "@/components/layout/Navbar";
+import { Footer } from "@/components/layout/Footer";
+import { Hero } from "@/components/landing/Hero";
+import { Discover } from "@/components/landing/Discover";
+import { HowItWorks } from "@/components/landing/HowItWorks";
+import { CtaBand } from "@/components/landing/CtaBand";
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <main>
-      <Header />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Experience />
-      <Contact />
+    <>
+      <Navbar />
+      <main>
+        <Hero />
+        <Discover />
+        <HowItWorks />
+        <CtaBand />
+      </main>
       <Footer />
-    </main>
+    </>
   );
 }
