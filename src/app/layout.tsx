@@ -1,44 +1,40 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
-import ThemeRegistry from "@/theme/ThemeRegistry";
-import { siteConfig } from "@/data/portfolio";
-import { STORAGE_KEY } from "@/theme/tokens";
+import { Figtree, Fraunces } from "next/font/google";
+import { SITE } from "@/lib/constants";
+import "./globals.css";
 
-const inter = Inter({
+const figtree = Figtree({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-figtree",
   display: "swap",
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: `${siteConfig.name} — ${siteConfig.title}`,
-  description: siteConfig.description,
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: "CareerNest — Internships, Jobs, Freelance & Hackathons",
+    template: "%s · CareerNest",
+  },
+  description: SITE.description,
+  applicationName: "CareerNest",
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.title}`,
-    description: siteConfig.description,
+    title: "CareerNest",
+    description: SITE.description,
     type: "website",
     locale: "en_US",
-    images: [
-      {
-        url: "/og-image.svg",
-        width: 1200,
-        height: 630,
-        alt: `${siteConfig.name} portfolio`,
-      },
-    ],
+    siteName: "CareerNest",
+    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "CareerNest" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.title}`,
-    description: siteConfig.description,
+    title: "CareerNest",
+    description: SITE.description,
     images: ["/og-image.svg"],
   },
   icons: {
@@ -46,20 +42,11 @@ export const metadata: Metadata = {
   },
 };
 
-const colorModeScript = `(function(){try{var k=${JSON.stringify(STORAGE_KEY)};var s=localStorage.getItem(k);var m=s==="light"||s==="dark"?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-color-mode",m)}catch(e){}})();`;
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${plusJakarta.variable}`}>
-        <Script id="color-mode-init" strategy="beforeInteractive">
-          {colorModeScript}
-        </Script>
-        <ThemeRegistry>{children}</ThemeRegistry>
+    <html lang="en">
+      <body className={`${figtree.variable} ${fraunces.variable} font-sans antialiased`}>
+        {children}
       </body>
     </html>
   );

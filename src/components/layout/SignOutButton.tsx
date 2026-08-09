@@ -1,0 +1,30 @@
+"use client";
+
+import { useRouter } from "next/navigation";
+import { useTransition } from "react";
+import { Button } from "@/components/ui/Button";
+import { createClient } from "@/lib/supabase/client";
+
+export function SignOutButton() {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+
+  return (
+    <Button
+      type="button"
+      variant="secondary"
+      size="sm"
+      disabled={pending}
+      onClick={() => {
+        startTransition(async () => {
+          const supabase = createClient();
+          await supabase.auth.signOut();
+          router.push("/");
+          router.refresh();
+        });
+      }}
+    >
+      {pending ? "Signing out..." : "Sign out"}
+    </Button>
+  );
+}
