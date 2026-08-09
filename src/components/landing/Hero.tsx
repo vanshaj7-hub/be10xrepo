@@ -53,14 +53,19 @@ export function Hero() {
           transition={{ duration: 0.65, delay: 0.24 }}
           className="mt-8 flex flex-wrap gap-3"
         >
-          <ButtonLink href="/auth/signup" size="lg" className="bg-white text-ink hover:bg-foam">
+          <ButtonLink
+            href="/auth/signup"
+            size="lg"
+            variant="secondary"
+            className="border-transparent bg-white text-ink shadow-[0_10px_30px_rgba(0,0,0,0.2)] hover:bg-foam hover:border-transparent"
+          >
             Start exploring
           </ButtonLink>
           <ButtonLink
             href="/opportunities"
-            variant="secondary"
             size="lg"
-            className="border-white/30 bg-white/10 text-white hover:bg-white/20 hover:border-white/50"
+            variant="ghost"
+            className="border border-white/35 bg-white/10 text-white hover:bg-white/20 hover:text-white"
           >
             Browse opportunities
           </ButtonLink>

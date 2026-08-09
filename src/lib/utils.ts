@@ -1,8 +1,9 @@
 import { clsx, type ClassValue } from "clsx";
+import { twMerge } from "tailwind-merge";
 import type { OpportunityType, LocationType, ApplicationStatus } from "@/types/database.types";
 
 export function cn(...inputs: ClassValue[]) {
-  return clsx(inputs);
+  return twMerge(clsx(inputs));
 }
 
 export const OPPORTUNITY_TYPES: { value: OpportunityType | "all"; label: string }[] = [
